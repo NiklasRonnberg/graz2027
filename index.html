@@ -1,0 +1,297 @@
+<!doctype html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+	<head>
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+		<link href="https://fonts.googleapis.com/css2?family=PT+Sans+Narrow&display=swap" rel="stylesheet">
+		<meta charset='utf-8'>
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<title>The Sound of LINEs</title>
+		<link href='style.css' rel='stylesheet'>
+		<script src='https://ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js'></script>
+		<script src='jsFunctions.js'></script>
+		<script>
+			$(document).ready(function(){
+				$('a[href^="#"]').on('click',function (e) {
+					e.preventDefault();
+					var target = this.hash,
+					$target = $(target);
+					$('html, body').stop().animate({
+						'scrollTop': $target.offset().top - 60
+					}, 1000, 'swing', null);
+				});
+    			$('.hover').bind('touchstart touchend', function(e) {
+        			e.preventDefault();
+        			$(this).toggleClass('hover_effect');
+    			});
+			});
+		</script>
+	</head>
+<body>
+	<img id="zoom" src="images/pictureframe.png" alt="Picture frame" onClick="hide(this)">
+
+	<div id="header">
+	    <div id="title">   
+	      <h1>The Sound of LINEs</h1>
+	    </div>
+		<div id="nav">
+			<ul>
+				<li><a href="#ws1">Introduction</a>
+					<ul>
+						<li><a href="#intro">Introduction</a></li>
+						<li><a href="#goals">Learning outcome</a></li>
+						<li><a href="#req">Pre-requirements</a></li>
+						<li><a href="#equipment">Equipment</a></li>
+						<li><a href="#bio">Biography</a></li>
+						<li><a href="#schedule">Schedule</a></li>
+						<li><a href="#resources">Resources</a></li>
+					</ul>
+				</li>
+				<li><a href="#ws2">Sound design</a>
+					<ul>
+						<li><a href="#intro2">Introduction</a></li>
+						<li><a href="#sketching">Visual sketching</a></li>
+						<li><a href="#synthesis">Sound synthesis</a></li>
+						<li><a href="#instrument">Sound design to instrument</a></li>
+						<li><a href="#resources2">Resources</a></li>
+					</ul>
+				</li>
+		    	<li><a href="#ws3">Sound & music</a>
+		    		<ul>
+						<li><a href="#intro3">Introduction</a></li>
+						<li><a href="#genres">Sounds and genres</a></li>
+						<li><a href="#refining">Refining Sketches</a></li>
+						<li><a href="#together">Playing together</a></li>
+						<li><a href="#resources3">Resources</a></li>
+					</ul>
+				</li>
+				<li><a href="#ws4">Musical arrangement</a>
+		    		<ul>
+						<li><a href="#intro4">Introduction</a></li>
+						<li><a href="#rehearsal">Creative process</a></li>
+						<li><a href="#dynamics">Musical dynamics</a></li>
+						<li><a href="#resources4">Resources</a></li>
+					</ul>
+				</li>
+				<li><a href="#ws5">Photos</a>
+		    		<ul>
+					</ul>
+				</li>
+				<li><a href="#ws6" id="menulast">Workshop outcome</a></li>
+	    	</ul>
+	  	</div>
+		<div id="navbutton">
+		    <ul>
+		      <li><img src="images/menu.png" alt="Menu icon" onClick="showMenu()">
+		        <ul id="menuOptions">
+		          <li><a href="#ws1" onClick="hideMenu()">Introduction</a></li>
+		          <li><a href="#ws2" onClick="hideMenu()">Sound design</a></li>
+		          <li><a href="#ws3" onClick="hideMenu()">Sound & music</a></li>
+		          <li><a href="#ws4" onClick="hideMenu()">Position based</a></li>
+		          <li><a href="#ws5" onClick="hideMenu()">Photos</a></li>
+		          <li><a href="#ws6" onClick="hideMenu()">The outcome</a></li>
+		        </ul>
+		      </li>
+		    </ul>
+	  	</div>    
+	</div>
+
+	<div id="ws1" class="session">
+		<h1>The Sound of LINEs</h1>
+		<div class="wrapper">
+			<div class="left columnwrap">
+				<h2 id="intro">Introduction</h2>
+				<p>What does a LINE sound like? In this workshop we will explore sound design, sound synthesis and sonic interaction design by starting with a simple visual form: a LINE. Students will choose and create LINEs that can be straight, curved, open, closed, smooth, complex, zigzaggy or sharp, and design sounds that reflect their different shapes and characters.</p>
+				<p>We will then make the LINEs interactive. Moving along a LINE will in this interaction change different aspects of the sound, such as pitch, timbre, filtering, rhythm, tempo and sound level. Finally, we will bring the individual LINEs together and explore what happens when they become a shared musical composition, perhaps rhythmic and energetic techno, perhaps ambient and atmospheric drones.</p>
+				<h2 id="goals">Goals and learning outcome</h2>
+				<p>To explore how visual forms can be translated into sound and interaction, and to give students a playful introduction to sound synthesis, procedural sound design and sonic interaction design. The aim is not only to learn techniques, but to listen, experiment and discover relationships between shape, interaction and sound.</p>
+				<p>You will <u>learn</u> the basics of sound design and how different sound-synthesis parameters shape what we hear. They will explore how visual properties can be mapped to sonic properties and how interaction can continuously change a sound. They will also gain experience in critical listening and in developing sonic ideas through experimentation.</p>
+				<h2 id="req">Pre-requirements</h2>
+				<p>The workshop is suitable for both <u>experienced</u> and <u>less experienced</u> design students with <u>little</u> knowledge in coding. Student pairs will be formed to support learning and creativity, and also to encourage students to meet new friends, exchange experiences and explore ideas together.</p>
+				<h2 id="equipment">Equipment</h2>
+				<p>Please bring your own <u>laptop</u> and <u>headphones</u> to the workshop. The workshop will use free and open-source software.</p>
+				<h2 id="bio">Short biography</h2>
+				<p><a href="mailto:niklas.ronnberg@liu.se">Niklas Rönnberg</a> –  I am a Senior Associate Professor in Sonification and Sound Design at Linköping University in Sweden, with a background in Media and Communication Studies. I teach Sound Technology and Procedural Sound Design, Music and Film Production, Visual Storytelling, and Physical Interaction Design and Prototyping. My research interests are in sonification, sonic interaction design, and speculative/critical sound design. I love music and sound design, and enjoy tinkering with synthesizers, sound technology, computers, and music electronics.</p>
+			</div>
+			<div class="right columnwrap sectionimage">
+				<h2 id="schedule">Schedule</h2>
+				<p><span class="i">Blue</span> indicates that I present information to you, <span class="you">orange</span> that you do the work (in pairs), and <span class="we">green</span> that we do the work in plenum.</p>
+				<h3>Monday</h3>
+				<p><span class="i">15:00</span> - Introduction to the workshop<br>
+				<span class="we">15:30</span> - Team formation<br>
+				<span class="you">15:45</span> - LINE exploration and sketching<br>
+				<span class="we">16:30</span> - Debriefing and show & tell</p>
+
+				<h3>Tuesday</h3>
+				<p><span class="i">09:00</span> - Sound synthesis<br>
+				<span class="i">09:30</span> - SuperCollider<br>
+				<span class="you">10:00</span> - Sound design of the LINE<br>
+				<span class="i">13:00</span> - Interaction design for sound<br>
+				<span class="you">13:30</span> - Expanding the LINE sketching<br>
+				<span class="you">14:00</span> - Exploration of sound parameters for interaction<br>
+				<span class="we">16:00</span> - Debriefing, show and tell of sound design and interaction</p>
+
+				<h3>Wednesday</h3>
+				<p><span class="i">09:00</span> - Musical aspects and sound design<br>
+				<span class="we">09:30</span> - Choosing our <u>style</u>, the genre and tonality<br>
+				<span class="we">10:00</span> - Agreeing on a rough arrangement, voices, harmonies, tempo, tones<br>
+				<span class="you">11:00</span> - Revisiting and refining the LINE sketch<br>
+				<span class="you">13:00</span> - Adapting the mapping and sound parameters to our <u>style</u> and arrangement<br>
+				<span class="we">15:00</span> - Revisiting our <u>style</u> and arrangement<br>
+				<span class="you">15:30</span> -Refining the LINE and sound design<br>
+				<span class="we">16:00</span> - Debriefing, show and tell and briefly testing it together</p>
+
+				<h3>Thursday</h3>
+				<p><span class="we">09:00</span> - Creating the final arrangement for the Friday performance<br>
+				<span class="you">10:30</span> - Adjusting sound designs and LINEs<br>
+				<span class="we">13:00</span> - Planning the Friday presentation (making some slides)<br>
+				<span class="we">14:00</span> - Rehearsal of the Friday performance (with tweaking of sound design and LINEs)<br>
+				<span class="we">16:30</span> - Debriefing</p>
+
+				<h2 id="resources">Resources</h2>
+				<h3>Slides</h3>
+				<ul>
+					<li>Introduction - <a href="resources/.pdf"></a></li>
+				</ul>
+			</div>
+		</div>
+	</div>
+
+	<div id="ws2" class="session">
+		<h1>Sound design</h1>
+		<div class="wrapper">
+			<div class="left columnwrap">
+				<h2 id="intro2">Introduction</h2>
+				<p>Sound is more than something we hear. It shapes our impressions, influences our expectations, and communicates qualities that words and images alone cannot always express. Sound design is the creative process of shaping these impressions through sound. A sharp sound might be bright, sudden, and piercing, while something soft might sound warm, gentle, and rounded. But why do we associate certain sounds with particular shapes, materials, and movements? By exploring the relationships between sonic characteristics and perceived qualities, sound design allows us to communicate ideas, create meaning, and give even the simplest forms a distinct character.</p>
+				<h2 id="sketching">Visual sketching</h2>
+				<p>A sketch does not need to be detailed or realistic to communicate an idea. Even a single LINE can express movement, character, tension, or emotion through its shape and appearance. A thick, jagged LINE might feel aggressive and powerful, while a thin, flowing LINE might appear gentle and elegant. A long, straight LINE can suggest stability and direction, while an intricate, interleaving LINE might communicate complexity or chaos. Visual sketching is therefore much more than drawing or doodling. It is a way of thinking, experimenting, and communicating through visual forms, allowing us to explore ideas before they become fully developed designs.</p>
+				<h2 id="synthesis">Sound synthesis</h2>
+				<p>How do we create a sound that feels sharp, soft, smooth, or rough? Sound synthesis gives us the tools to explore these qualities by building and shaping sounds from the ground up. In subtractive synthesis, we begin with oscillators generating different waveforms, each with its own sonic character. We then use filters to remove or emphasize frequencies, shaping the timbre and overall impression of the sound. By controlling sound levels, adding envelopes, and introducing modulation, we can make sounds change, pulse, swell, or evolve over time. Even a few simple components can produce a remarkable variety of sounds, allowing us to experiment with how sonic characteristics influence what we hear and perceive.</p>
+				<h2 id="instrument">From sound design to instrument</h2>
+				<p>Designing sound is a creative craft, where we shape sonic materials to communicate impressions and meaning. Adding interaction introduces another dimension to this craftsmanship: we are no longer designing only how something sounds, but also how it responds, behaves, and can be played. Sonic interaction design brings together sound, movement, and human action, transforming sound designs into expressive instruments. By moving along a LINE, we can continuously shape and transform its sound, exploring how its direction, curvature, and complexity influence the sonic expression. Through experimentation, listening, and iterative refinement, we develop relationships between gestures and sonic responses that feel meaningful and engaging. In this way, an interactive sound becomes more than a finished design. It becomes a medium for exploration, performance, and communication, where the person interacting contributes to the expression.</p>
+			</div>
+			<div class="right columnwrap sectionimage">
+				<img src="images/sounddesign.png" alt='Sound design on a Eurorack modular synthesizer' onClick='show(this)' class="zoomable">
+				<h2 id="resources2">Resources</h2>
+				<h3>Slides</h3>
+				<ul>
+					<li>Sound synthesis - <a href="resources/.pdf"></a></li>
+					<li>SuperCollider - <a href="resources/.pdf"></a></li>
+					<li>Sonic interaction design - <a href="resources/.pdf"></a></li>
+				</ul>
+				<h3>Tutorials</h3>
+				<ul>
+					<li>Introduction to SuperCollider - <a href="resources/.pdf"></a></li>
+					<li>Introduction to the structure - <a href="resources/.pdf"></a></li>
+				</ul>
+				<h3 id="links2">Links</h3>
+				<ul>
+					<li>Draw and follow is our interaction surface - <a href="https://niklasronnberg.github.io/line/">Draw and follow</a></li>
+					<li>SuperCollider is a platform for audio synthesis - <a href="https://supercollider.github.io/">supercollider.github.io</a></li>
+					<li>MIDI note numbers and frequencies (Hz) - <a href="https://inspiredacoustics.com/en/MIDI_note_numbers_and_center_frequencies">inspiredacoustics.com</a></li>
+				</ul>
+				<h3>Reading</h3>
+				<ul>
+					<li>What in the World Do We Hear? - <a href="https://www.cs.tufts.edu/comp/150DR/readings/week9/gaverWhat.pdf">pdf file</a></li>
+					<li>The Dialectics of Sketching - <a href="https://jastice.org/wp-content/uploads/2019/07/1991_Thedialecticsofsketching.pdf">pdf file</a></li>
+					<li>Sonic interaction design - <a href="https://pure.tue.nl/ws/portalfiles/portal/199321912/Rocchesso_et_al._2008_Sonic_Interaction_Design_Sound_Information_and_Experience.pdf">pdf file</a></li>
+				</ul>
+			</div>
+		</div>
+		
+	</div>
+
+	<div id="ws3" class="session">
+		<h1>Musical aspects and sound design</h1>
+		<div class="wrapper">
+			<div class="left columnwrap">
+				<h2 id="intro3">Introduction</h2>
+				<p>Music and sound design are not separate creative processes. They continuously influence each other, as the sounds we create shape the musical possibilities, while the musical arrangement gives those sounds context, purpose, and meaning. A sound that works beautifully on its own may need to change when combined with others, just as a musical idea may inspire an entirely new sound design. However, the most important question is not how the music should sound, but what we want it to communicate. What story do we want to tell? What feelings, impressions, or experiences do we want to convey? These questions should guide our choices of sounds, rhythms, harmonies, tempo, and arrangement. Through listening, experimentation, and collaboration, we can bring individual sonic expressions together into a shared musical experience.</p>		
+				<h2 id="genres">How sounds shape musical genres</h2>
+				<p>What makes techno sound like techno, or ambient music sound like ambient music? Musical genres are shaped by their rhythms, structures, and traditions, but also by the distinctive sounds and sonic characteristics associated with them. Sometimes, a particular sound can even help create an entirely new genre, as happened when the Roland TB-303's resonant, squelching bass sounds became a defining characteristic of acid house. At the same time, musical genres influence how we design sounds, encouraging particular timbres, textures, rhythms, and expressions. In our workshop, we will explore this relationship by bringing our individual sounding LINEs together into a collective musical composition. Whether we create atmospheric drones, rhythmic techno, electro, or something in between will depend on the sounds we develop and the musical direction we choose together.</p>
+				<h2 id="refining">Revisiting and Refining Sketches</h2>
+				<p>Sketching is not something we do only at the beginning of a design process. It is an ongoing exploration where ideas are continuously reconsidered, developed, and refined. As we begin combining our LINEs into a shared musical composition, we may discover that the original sketches no longer fully express what we want to communicate. Perhaps a LINE needs to become more complex, more rhythmic, smoother, or more dynamic to better reflect its musical role. By returning to our sketches, experimenting with alternative shapes, and exploring new relationships between visual forms, sounds, and interactions, we can discover possibilities that were not apparent in our initial designs. Revisiting and re-ideating our LINEs is therefore not about correcting mistakes, but about allowing our ideas to evolve as we gain new insights through listening, experimentation, and collaboration.</p>
+				<h2 id="together">Creating music together</h2>
+				<p>Making music together is more than simply playing different sounds at the same time. It is a creative dialogue where listening, responding, and adapting to each other are just as important as playing. Through improvisation, musicians explore ideas, build on each other's contributions, and discover musical possibilities that might not emerge when working alone. In our workshop, we will use our LINEs both as musical instruments and as compositional tools, allowing us to shape individual sounds while collectively developing rhythms, textures, structures, and musical expressions. By playing our LINEs together, listening to how they interact, and experimenting with different combinations and arrangements, we can transform individual sound designs into a shared musical experience where everyone contributes to the story we want to communicate.</p>
+				
+			</div>
+			<div class="right columnwrap sectionimage">
+				<img src="images/headphones.png" alt='Sound storytelling' onClick='show(this)' class="zoomable">
+				<h2 id="resources3">Resources</h2>
+				<h3>Slides</h3>
+				<ul>
+					<li>Musical aspects and sound design - <a href="resources/.pdf"></a></li>
+				</ul>
+				<h3>Tutorials</h3>
+				<ul>
+					<li>... - <a href="resources/.pdf"></a></li>
+				</ul>
+				<h3 id="links3">Links</h3>
+				<ul>
+					<li>Master is our shared musical LINEsheet - <a href="https://niklasronnberg.github.io/line/master/">Master presenter</a></li>
+					<li>Ableton Learning Music - <a href="https://learningmusic.ableton.com/">ableton.com</a></li>
+					<li>Attack Magazine: Beat Dissected - <a href="https://www.attackmagazine.com/technique/beat-dissected/page/6/">attackmagazine.com</a></li>
+					<li>Sound on Sound: Synth Secrets - <a href="https://www.soundonsound.com/series/synth-secrets-sound-sound">soundonsound.com</a></li>
+				</ul>
+				<h3>Reading</h3>
+				<ul>
+					<li>Spectromorphology: explaining sound-shapes - <a href="https://www.yorku.ca/vannort/smalley-spectromorphology.pdf">pdf file</a></li>
+					<li>Beats, flesh, and grain - <a href="https://www.tandfonline.com/doi/pdf/10.1080/20551940.2015.1079072">pdf file</a></li>
+					<li>The Organic Grid: Sound and Timing in Electronic Dance Music - <a href="https://nva.sikt.no/registration/0198f55edbd4-e7ddedb4-5013-4bc6-b56d-6fae39098195">pdf file</a></li>
+				</ul>
+			</div>
+		</div>
+	</div>
+
+	<div id="ws4" class="session">
+		<h1>Musical Arrangement and Performance</h1>
+		<div class="wrapper">
+			<div class="left columnwrap">
+				<h2 id="intro4">Introduction</h2>
+				<p>There is something special about making music together, particularly when we share that experience with an audience. A musical performance is more than the sum of its individual sounds. It is a continuous conversation between musicians, built on listening, eye contact, gestures, and an awareness of what everyone else is doing. Through rehearsing and playing together, we learn to anticipate, respond, support, and sometimes surprise each other. Our LINEs become instruments through which we can express ourselves individually while contributing to a shared musical composition. And when we perform, the audience becomes part of the experience, listening, reacting, and sharing the moment with us. Ultimately, performing together is about communication, collaboration, and the joy of bringing a musical idea to life.</p>
+				<h2 id="rehearsal">Rehearsal as a Creative Process</h2>
+				<p>Rehearsing is not simply about repeating a musical composition until everyone plays it correctly. It is an important part of the creative process, where we listen, experiment, refine, and discover how individual musical ideas work together. Sometimes a sound needs to change, a rhythm needs more space, or an entire section needs to be reconsidered. Through rehearsal, we develop a shared understanding of the music, learning how different sounds and musical voices complement, support, or contrast with each other. Rehearsal is therefore not only preparation for a performance, but also an opportunity to continue designing, composing, and shaping the musical experience we want to communicate.</p>
+				<h2 id="dynamics">Musical Dynamics, Space, and Silence</h2>
+				<p>Music is not only about the sounds we play, but also about the sounds we choose not to play. Dynamics, contrasts, pauses, and silence are essential tools for creating musical expression, tension, and variation. A quiet sound can become powerful when surrounded by silence, while a simple rhythm can gain intensity as more instruments join in. When playing together, we need to consider how our individual sounds contribute to the overall musical arrangement. Does every LINE need to sound all the time? When should one LINE take the lead, and when should others step back? By carefully shaping the relationships between sounds, we can create a musical composition that breathes, develops, and communicates more than the sum of its individual parts.</p>
+
+			</div>
+			<div class="right columnwrap sectionimage">
+				<img src="images/musician.png" alt='Musician playing on a modular system' onClick='show(this)' class="zoomable">
+				<h2 id="resources4">Resources</h2>
+				<h3 id="links4">Links</h3>
+				<ul>
+					<li>Listening Behaviors & Musical Coordination in Collective Free Improvisation - <a href="https://hal.science/hal-04587946/file/faraco-et-al-2024-listening-behaviors-and-musical-coordination-in-collective-free-improvisation.pdf">pdf file</a></li>
+					<li>Creating a shared musical interpretation - <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9796755/">pdf file</a></li>
+					<li>Group improvisation as dialogue - <a href="https://www.sciencedirect.com/science/article/pii/S1871187118302244">pdf file</a></li>
+				</ul>
+			</div>
+		</div>
+	</div>
+	<div id="ws5" class="session">
+		<h1>Some photos from the workshop</h1>
+		<div class="wrapper">
+			<div class="left columnwrap">
+				<h2 id=""></h2>
+				<p></p>
+			</div>
+			<div class="right columnwrap">
+				<h2 id=""></h2>
+				<p></p>
+			</div>
+		</div>
+	</div>
+	<div id="ws6" class="session">
+		<h1>Student projects</h1>
+		<div class="wrapper">
+			<div class="left columnwrap">
+				<p>Team 1 - SuperCollider code ...</p>
+				<p>Team 2 - SuperCollider code ...</p>
+				<p>Team 3 - SuperCollider code ...</p>
+				<p>Team 4 - SuperCollider code ...</p>
+				<p>Team 5 - SuperCollider code ...</p>
+				<p> ... </p>
+			</div>
+		</div>
+	</div>
+</body>
+</html>
