@@ -75,13 +75,29 @@ $(window).scroll(function() {
 });
 
 function hideMenu() {
-	$("#menuOptions").css({display: 'none'});
-	
+    var menu = document.getElementById('menuOptions');
+    var toggle = document.getElementById('menuToggle');
+    if (!menu || !toggle) return;
+    menu.hidden = true;
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.setAttribute('aria-label', 'Open navigation menu');
 }
 function showMenu() {
-	$("#menuOptions").css({display: 'block'});
+    var menu = document.getElementById('menuOptions');
+    var toggle = document.getElementById('menuToggle');
+    if (!menu || !toggle) return;
+    var opening = menu.hidden;
+    menu.hidden = !opening;
+    toggle.setAttribute('aria-expanded', String(opening));
+    toggle.setAttribute('aria-label', opening ? 'Close navigation menu' : 'Open navigation menu');
 }
-
+document.addEventListener('click', function (event) {
+    var nav = document.getElementById('navbutton');
+    if (nav && !nav.contains(event.target)) hideMenu();
+});
+document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape') hideMenu();
+});
 $(document).ready(function() {
    	if ($(window).width() <= 1240) {
 		var divs = document.getElementsByTagName("div");

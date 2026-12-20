@@ -11,21 +11,17 @@
 		<script src='https://ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js'></script>
 		<script src='jsFunctions.js'></script>
 		<script>
-			$(document).ready(function(){
-				$('a[href^="#"]').on('click',function (e) {
-					e.preventDefault();
-					var target = this.hash,
-					$target = $(target);
-					$('html, body').stop().animate({
-						'scrollTop': $target.offset().top - 60
-					}, 1000, 'swing', null);
-				});
-    			$('.hover').bind('touchstart touchend', function(e) {
-        			e.preventDefault();
-        			$(this).toggleClass('hover_effect');
-    			});
-			});
-		</script>
+            $(function () {
+                $('a[href^="#"]').on('click', function (e) {
+                    var target = document.getElementById(this.hash.slice(1));
+                    if (!target) return;
+                    e.preventDefault();
+                    var top = target.getBoundingClientRect().top + window.pageYOffset - 68;
+                    $('html, body').stop().animate({ scrollTop: Math.max(0, top) }, 350);
+                    hideMenu();
+                });
+            });
+        </script>
 	</head>
 <body>
 	<img id="zoom" src="images/pictureframe.png" alt="Picture frame" onClick="hide(this)">
@@ -80,20 +76,19 @@
 				<li><a href="#ws6" id="menulast">Workshop outcome</a></li>
 	    	</ul>
 	  	</div>
-		<div id="navbutton">
-		    <ul>
-		      <li><img src="images/menu.png" alt="Menu icon" onClick="showMenu()">
-		        <ul id="menuOptions">
-		          <li><a href="#ws1" onClick="hideMenu()">Introduction</a></li>
-		          <li><a href="#ws2" onClick="hideMenu()">Sound design</a></li>
-		          <li><a href="#ws3" onClick="hideMenu()">Sound & music</a></li>
-		          <li><a href="#ws4" onClick="hideMenu()">Position based</a></li>
-		          <li><a href="#ws5" onClick="hideMenu()">Photos</a></li>
-		          <li><a href="#ws6" onClick="hideMenu()">The outcome</a></li>
-		        </ul>
-		      </li>
-		    </ul>
-	  	</div>    
+		<nav id="navbutton" aria-label="Mobile navigation">
+            <button type="button" id="menuToggle" aria-label="Open navigation menu" aria-controls="menuOptions" aria-expanded="false" onclick="showMenu()">
+                <span class="hamburger" aria-hidden="true"><span></span><span></span><span></span></span>
+            </button>
+            <ul id="menuOptions" hidden>
+                <li><a href="#ws1">Introduction</a></li>
+                <li><a href="#ws2">Sound design</a></li>
+                <li><a href="#ws3">Sound &amp; music</a></li>
+                <li><a href="#ws4">Musical arrangement</a></li>
+                <li><a href="#ws5">Photos</a></li>
+                <li><a href="#ws6">Workshop outcome</a></li>
+            </ul>
+        </nav>
 	</div>
 
 	<div id="ws1" class="session">

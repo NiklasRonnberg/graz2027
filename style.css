@@ -423,3 +423,33 @@ img.small {
 	
 }
 
+
+/* Mobile navigation and touch improvements */
+#header { z-index: 1000; padding-top: 0; }
+#navbutton { position: absolute; right: 12px; top: 6px; margin: 0; float: none; clear: none; }
+#menuToggle { display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; padding: 10px; border: 0; border-radius: 6px; background: transparent; color: white; cursor: pointer; touch-action: manipulation; }
+#menuToggle:focus-visible, #menuOptions a:focus-visible { outline: 3px solid #fbff64; outline-offset: 2px; }
+.hamburger { display: flex; flex-direction: column; justify-content: space-between; width: 25px; height: 20px; }
+.hamburger span { height: 3px; width: 100%; border-radius: 2px; background: white; }
+#navbutton #menuOptions { position: absolute; top: 54px; right: 0; width: min(310px, calc(100vw - 24px)); height: auto; max-height: calc(100dvh - 70px); overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding: 8px; margin: 0; border-radius: 8px; background: rgba(22,22,22,.97); box-shadow: 0 8px 25px rgba(0,0,0,.3); }
+#navbutton #menuOptions[hidden] { display: none !important; }
+#navbutton #menuOptions:not([hidden]) { display: block; }
+#navbutton #menuOptions li { padding: 0; font-size: 20px; }
+#navbutton #menuOptions a { display: flex; align-items: center; min-height: 48px; padding: 10px 14px; color: #fff; text-decoration: none; touch-action: manipulation; }
+#navbutton #menuOptions a:hover, #navbutton #menuOptions a:focus-visible { color: #fbff64; background: rgba(255,255,255,.12); }
+html { scroll-padding-top: 68px; }
+img.zoomable { max-width: 100%; height: auto; touch-action: manipulation; }
+@media screen and (max-width: 700px) {
+  .session { padding: 80px 14px 45px; }
+  .mainContent { padding: 80px 14px 45px; }
+  .left, .right { padding: 8px 0 20px; min-width: 0; }
+  .wrapper { min-width: 0; }
+  h1 { font-size: 28px; padding: 8px 4px; }
+  h2 { font-size: 25px; padding: 10px 4px; }
+  h3 { font-size: 23px; padding: 8px 4px; }
+  p, li { font-size: 20px; line-height: 1.4; padding-left: 4px; padding-right: 4px; overflow-wrap: anywhere; }
+  #title { margin-left: 8px; margin-top: 11px; width: calc(100% - 76px); }
+  #title h1 { font-size: clamp(17px, 5vw, 25px); white-space: nowrap; padding: 5px 0; }
+  img.zoomable { float: none; display: block; width: 100%; margin: 12px 0 24px; }
+  img#zoom { max-width: 90vw; max-height: 80dvh; object-fit: contain; }
+}
